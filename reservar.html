@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar | Unwritten</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="booking">
+  <a class="skip-link" href="#flujo">Ir al formulario de reserva</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Unwritten, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">UNWRITTEN<small>LIVING</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-small" href="#" id="help-link">¿Necesitas ayuda? Llámanos</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="booking-main" id="flujo">
+    <div class="container">
+      <ol class="stepper" id="stepper" aria-label="Pasos de la reserva">
+        <li data-step="1">1. Fechas</li>
+        <li data-step="2">2. Habitación</li>
+        <li data-step="3">3. Tus datos</li>
+        <li data-step="4">4. Revisar</li>
+      </ol>
+
+      <div class="booking-layout">
+        <div class="panel" id="step-panel" aria-live="polite"></div>
+        <aside class="summary" aria-labelledby="sum-titulo">
+          <h2 id="sum-titulo">Tu estancia</h2>
+          <dl id="summary-list"></dl>
+          <p class="note">Precios de ejemplo en esta versión. Impuestos incluidos en el total. Ningún cargo se realiza en esta etapa.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><span>© Unwritten</span></div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

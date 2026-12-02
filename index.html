@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unwritten | Hospitality for the Next Chapter</title>
+  <meta name="description" content="Propiedades de hospitalidad independiente para adultos de 55 años en adelante. Accesibilidad, seguridad, bienestar y comunidad.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Unwritten, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">UNWRITTEN<small>LIVING</small></span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#propiedades">Propiedades</a>
+        <a href="#experiencia">La experiencia</a>
+        <a href="#confianza">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-switch" type="button" aria-label="Cambiar idioma a inglés (próximamente)" disabled>EN</button>
+        <a class="btn btn-small" href="reservar.html">Reserva tu estancia</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Hospitality for the Next Chapter</span>
+          <h1 id="hero-titulo">Un nuevo capítulo. Una nueva forma de viajar.</h1>
+          <p class="lead">Hospitalidad pensada para adultos de 55 años en adelante: espacios accesibles, atención cuando la necesitas y libertad para descubrir a tu propio ritmo.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#buscar">Encuentra tu próxima estancia</a>
+            <a class="btn btn-secondary" href="#experiencia">Conoce la experiencia Unwritten</a>
+          </div>
+        </div>
+        <div class="hero-photo" role="img" aria-label="Espacio para fotografía principal pendiente"></div>
+      </div>
+
+      <div class="container">
+        <form class="search-card" id="buscar" action="reservar.html" method="get" aria-labelledby="buscar-titulo">
+          <h2 id="buscar-titulo" class="sr-only">Buscar disponibilidad</h2>
+          <div class="search-grid">
+            <div class="field">
+              <label for="s-dest">Destino o propiedad</label>
+              <select id="s-dest" name="dest" required></select>
+            </div>
+            <div class="field">
+              <label for="s-in">Llegada</label>
+              <input id="s-in" name="in" type="date" required>
+            </div>
+            <div class="field">
+              <label for="s-out">Salida</label>
+              <input id="s-out" name="out" type="date" required>
+            </div>
+            <div class="field">
+              <label for="s-guests">Huéspedes</label>
+              <select id="s-guests" name="guests" required>
+                <option value="1">1 huésped</option>
+                <option value="2" selected>2 huéspedes</option>
+                <option value="3">3 huéspedes</option>
+                <option value="4">4 huéspedes</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <p class="hint" style="margin:0;font-size:17px;color:var(--text-soft)">Puedes cambiar estas fechas en el siguiente paso.</p>
+            <button class="btn" type="submit">Ver habitaciones</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="pillars" aria-labelledby="pilares-titulo">
+      <div class="container">
+        <span class="eyebrow">La experiencia Unwritten</span>
+        <h2 id="pilares-titulo">Seis pilares para viajar con tranquilidad</h2>
+        <div class="pillar-grid">
+          <article class="pillar"><div class="num">01</div><h3>Accessible Living</h3><p>Espacios pensados para la comodidad, la movilidad y la autonomía.</p></article>
+          <article class="pillar"><div class="num">02</div><h3>Personal Assistance &amp; Concierge</h3><p>Acompañamiento antes, durante y después de tu estancia.</p></article>
+          <article class="pillar"><div class="num">03</div><h3>Dining &amp; Nutrition</h3><p>Opciones gastronómicas que se adaptan a tus preferencias y restricciones.</p></article>
+          <article class="pillar"><div class="num">04</div><h3>Wellness &amp; Wellbeing</h3><p>Instalaciones y actividades para mantener una vida activa y saludable.</p></article>
+          <article class="pillar"><div class="num">05</div><h3>Social Life &amp; Experiences</h3><p>Una comunidad donde viajar también significa conocer personas.</p></article>
+          <article class="pillar"><div class="num">06</div><h3>Lifestyle Amenities</h3><p>Áreas comunes, jardines y espacios de convivencia según cada propiedad.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="properties" id="propiedades" aria-labelledby="prop-titulo">
+      <div class="container">
+        <span class="eyebrow">Propiedades</span>
+        <h2 id="prop-titulo">Dónde quedarte</h2>
+        <p style="font-size:19px;max-width:40em;color:var(--text-soft)">Cada propiedad indica con claridad qué características de accesibilidad tiene. Si algo no está verificado, lo decimos.</p>
+        <div class="property-grid" id="property-list"></div>
+      </div>
+    </section>
+
+    <section class="experience-section" id="experiencia" aria-labelledby="exp-titulo" style="background:#fff">
+      <div class="container">
+        <span class="eyebrow">Incluido y opcional</span>
+        <h2 id="exp-titulo">Lo que incluye tu estancia, y lo que eliges añadir</h2>
+        <div class="experience-grid">
+          <article class="experience"><h3>Incluido en tu tarifa</h3><p>Hospedaje, accesibilidad de la propiedad, asistencia 24/7 y los alimentos indicados en tu paquete.</p></article>
+          <article class="experience"><h3>Disponible en la propiedad</h3><p>Gimnasio, clases, áreas comunes y espacios de coworking, según la infraestructura de cada sitio.</p></article>
+          <article class="experience"><h3>Servicios opcionales</h3><p>Private chef, traslados privados, excursiones y terapias. Siempre con costo adicional y nunca preseleccionados.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" id="confianza" aria-labelledby="faq-titulo">
+      <div class="container">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 id="faq-titulo">Respuestas claras antes de reservar</h2>
+        <div class="faq-list">
+          <details><summary>¿Quién puede hospedarse en Unwritten?</summary><p>Adultos de 55 años en adelante que quieran viajar con independencia. No somos una residencia geriátrica ni un servicio de asistencia médica.</p></details>
+          <details><summary>¿Necesito estar jubilado?</summary><p>No. Lo importante es que busques una estancia cómoda, activa y acompañada cuando lo necesites.</p></details>
+          <details><summary>¿Puedo viajar solo?</summary><p>Sí. Muchos huéspedes viajan solos y encuentran en la comunidad una forma sencilla de conocer gente.</p></details>
+          <details><summary>¿Las propiedades son accesibles?</summary><p>Cada propiedad publica sus características de accesibilidad: acceso sin escalones, elevador, baños, botones de emergencia y detección de caídas cuando aplica.</p></details>
+          <details><summary>¿Qué pasa si necesito ayuda durante mi estancia?</summary><p>Hay asistencia 24/7 y protocolos de respuesta ante emergencias. Puedes llamarnos o escribirnos por WhatsApp en cualquier momento.</p></details>
+          <details><summary>¿Están incluidas las comidas y actividades?</summary><p>Depende del paquete que elijas. Lo verás antes de pagar. Las actividades adicionales siempre tienen costo y se muestran aparte.</p></details>
+          <details><summary>¿Puedo pedir arreglos especiales de dieta?</summary><p>Sí. Puedes indicarlo al reservar y lo confirmaremos con la propiedad.</p></details>
+          <details><summary>¿Puedo reservar una estancia larga?</summary><p>Sí. Escríbenos y revisamos condiciones para estancias prolongadas.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-band" id="contacto" aria-labelledby="ayuda-titulo">
+      <div class="container help-row">
+        <div>
+          <h2 id="ayuda-titulo">¿Necesitas ayuda? Estamos aquí para ti.</h2>
+          <p style="font-size:20px;margin:0">Habla con una persona de nuestro equipo.</p>
+        </div>
+        <div class="header-actions" style="flex-wrap:wrap">
+          <a class="btn" id="contact-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-secondary" id="contact-tel" href="tel:+520000000000" style="color:var(--warm-ivory);border-color:var(--warm-ivory)">Llamar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© Unwritten. Hospitality for the Next Chapter.</span>
+      <span><a href="#" aria-disabled="true">Aviso de privacidad (pendiente)</a> · <a href="#" aria-disabled="true">Términos (pendiente)</a></span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
