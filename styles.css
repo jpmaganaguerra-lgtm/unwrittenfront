@@ -105,7 +105,7 @@ body[data-page="home"] .site-header .btn-small:hover { background: var(--pale-az
 .hero {
   position: relative; min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center; color: #fff;
-  background: var(--deep-azzurro) url("assets/hero.jpg") center / cover no-repeat;
+  background: var(--deep-azzurro) url("assets/hero.webp") center / cover no-repeat;
   overflow: hidden;
 }
 .hero-overlay {
