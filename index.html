@@ -15,13 +15,12 @@
     <div class="container">
       <a class="brand" href="index.html" aria-label="Unwritten, home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="brand-name">UNWRITTEN<small>LIVING</small></span>
       </a>
       <nav class="nav" aria-label="Principal">
-        <a href="#propiedades" data-i18n="navProperties">Properties</a>
-        <a href="#experiencia" data-i18n="navExperience">The experience</a>
-        <a href="#confianza" data-i18n="navFaq">FAQ</a>
-        <a href="#contacto" data-i18n="navContact">Contact</a>
+        <a href="#" data-nav="propiedades" data-i18n="navProperties">Properties</a>
+        <a href="#" data-nav="experiencia" data-i18n="navExperience">The experience</a>
+        <a href="#" data-nav="confianza" data-i18n="navFaq">FAQ</a>
+        <a href="#" data-nav="contacto" data-i18n="navContact">Contact</a>
       </nav>
       <div class="header-actions">
         <button class="lang-switch" type="button" id="lang-btn" aria-label="Cambiar idioma a español" data-i18n-attr="aria-label:langSwitchLabel" data-i18n="langSwitchText">ES</button>
@@ -40,11 +39,14 @@
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
-        <h1 id="hero-titulo" data-i18n="heroH1">The next Great Adventure<br>of your Life is still unwritten</h1>
-        <div class="hero-ctas">
-          <a class="btn btn-hero" href="#buscar" data-i18n="heroCta1">Find your next stay</a>
-          <a class="btn btn-hero btn-hero-secondary" href="#experiencia" data-i18n="heroCta2">Discover the Unwritten experience</a>
+        <!-- Logo sin los tres puntos -->
+        <div class="hero-logo" role="img" aria-label="Unwritten homes &amp; villas">
+          <div class="hero-logo-wordmark">
+            <span class="logo-un">UN</span><span class="logo-written">WRITTEN</span>
+          </div>
+          <div class="hero-logo-sub">homes &amp; villas</div>
         </div>
+        <h1 id="hero-titulo" data-i18n="heroH1">The next Great Adventure<br>of your Life is still unwritten</h1>
         <!-- Dots -->
         <div class="marquee-dots" role="tablist" data-i18n-attr="aria-label:heroDotsLabel" aria-label="Hero slides">
           <button class="marquee-dot active" role="tab" aria-selected="true" data-i18n-attr="aria-label:heroSlide1" aria-label="Slide 1" data-slide="0"></button>
@@ -54,7 +56,7 @@
       </div>
     </section>
 
-    <section class="search-section">
+    <section class="search-section site-section" id="sec-buscar" hidden>
       <div class="container">
         <form class="search-card" id="buscar" action="reservar.html" method="get" aria-labelledby="buscar-titulo">
           <h2 id="buscar-titulo" class="sr-only">Search availability</h2>
@@ -89,7 +91,7 @@
       </div>
     </section>
 
-    <section class="pillars" aria-labelledby="pilares-titulo">
+    <section class="pillars site-section" id="sec-experiencia" aria-labelledby="pilares-titulo" hidden>
       <div class="container">
         <span class="eyebrow" data-i18n="pillarsEyebrow">The Unwritten experience</span>
         <h2 id="pilares-titulo" data-i18n="pillarsH2">Six pillars for peace-of-mind travel</h2>
@@ -104,7 +106,7 @@
       </div>
     </section>
 
-    <section class="properties" id="propiedades" aria-labelledby="prop-titulo">
+    <section class="properties site-section" id="sec-propiedades" aria-labelledby="prop-titulo" hidden>
       <div class="container">
         <span class="eyebrow" data-i18n="propEyebrow">Properties</span>
         <h2 id="prop-titulo" data-i18n="propH2">Where to stay</h2>
@@ -113,7 +115,7 @@
       </div>
     </section>
 
-    <section class="experience-section" id="experiencia" aria-labelledby="exp-titulo" style="background:#fff">
+    <section class="experience-section site-section" id="sec-experiencia-det" aria-labelledby="exp-titulo" style="background:#fff" hidden>
       <div class="container">
         <span class="eyebrow" data-i18n="expEyebrow">Included &amp; optional</span>
         <h2 id="exp-titulo" data-i18n="expH2">What your stay includes, and what you choose to add</h2>
@@ -125,7 +127,7 @@
       </div>
     </section>
 
-    <section class="trust" id="confianza" aria-labelledby="faq-titulo">
+    <section class="trust site-section" id="sec-confianza" aria-labelledby="faq-titulo" hidden>
       <div class="container">
         <span class="eyebrow" data-i18n="faqEyebrow">Frequently asked questions</span>
         <h2 id="faq-titulo" data-i18n="faqH2">Clear answers before you book</h2>
@@ -142,7 +144,7 @@
       </div>
     </section>
 
-    <section class="help-band" id="contacto" aria-labelledby="ayuda-titulo">
+    <section class="help-band site-section" id="sec-contacto" aria-labelledby="ayuda-titulo" hidden>
       <div class="container help-row">
         <div>
           <h2 id="ayuda-titulo" data-i18n="helpH2">Need help? We're here for you.</h2>

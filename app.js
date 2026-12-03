@@ -118,6 +118,37 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    /* ── Navegación por secciones (menú) ───────────────────────────────── */
+    // Map: data-nav value → array of section IDs to show
+    var NAV_MAP = {
+      "propiedades":  ["sec-propiedades"],
+      "experiencia":  ["sec-experiencia", "sec-experiencia-det"],
+      "confianza":    ["sec-confianza"],
+      "contacto":     ["sec-contacto"]
+    };
+    var allSections = document.querySelectorAll(".site-section");
+    var navLinks    = document.querySelectorAll("[data-nav]");
+
+    function showSection(key) {
+      var toShow = NAV_MAP[key] || [];
+      allSections.forEach(function (s) { s.hidden = toShow.indexOf(s.id) === -1; });
+      navLinks.forEach(function (a) {
+        a.classList.toggle("nav-active", a.getAttribute("data-nav") === key);
+      });
+      // Scroll header into view cleanly
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navLinks.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        showSection(a.getAttribute("data-nav"));
+      });
+    });
+
+    // Book button in header → go to reservar.html directly (no change needed)
+    // "Find your next stay" CTA in hero was removed
+
     /* Marquesina / carrusel hero */
     var slides = document.querySelectorAll(".marquee-slide");
     var dots   = document.querySelectorAll(".marquee-dot");
