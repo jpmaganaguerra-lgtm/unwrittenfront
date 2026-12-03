@@ -1,31 +1,31 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unwritten | Hospitality for the Next Chapter</title>
-  <meta name="description" content="Propiedades de hospitalidad independiente para adultos de 55 años en adelante. Accesibilidad, seguridad, bienestar y comunidad.">
+  <title data-i18n="pageTitle">Unwritten | Hospitality for the Next Chapter</title>
+  <meta name="description" data-i18n-attr="content:metaDesc" content="Independent hospitality properties for adults 55 and over. Accessibility, safety, wellness and community.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
-  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <a class="skip-link" href="#contenido" data-i18n="skipLink">Skip to main content</a>
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html" aria-label="Unwritten, inicio">
+      <a class="brand" href="index.html" aria-label="Unwritten, home">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="brand-name">UNWRITTEN<small>LIVING</small></span>
       </a>
       <nav class="nav" aria-label="Principal">
-        <a href="#propiedades">Propiedades</a>
-        <a href="#experiencia">La experiencia</a>
-        <a href="#confianza">Preguntas</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#propiedades" data-i18n="navProperties">Properties</a>
+        <a href="#experiencia" data-i18n="navExperience">The experience</a>
+        <a href="#confianza" data-i18n="navFaq">FAQ</a>
+        <a href="#contacto" data-i18n="navContact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="lang-switch" type="button" aria-label="Cambiar idioma a inglés (próximamente)" disabled>EN</button>
-        <a class="btn btn-small" href="reservar.html">Reserva tu estancia</a>
+        <button class="lang-switch" type="button" id="lang-btn" aria-label="Cambiar idioma a español" data-i18n-attr="aria-label:langSwitchLabel" data-i18n="langSwitchText">ES</button>
+        <a class="btn btn-small" href="reservar.html" data-i18n="bookBtn">Book your stay</a>
       </div>
     </div>
   </header>
@@ -40,16 +40,16 @@
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
-        <h1 id="hero-titulo">The next Great Adventure<br>of your Life is still unwritten</h1>
+        <h1 id="hero-titulo" data-i18n="heroH1">The next Great Adventure<br>of your Life is still unwritten</h1>
         <div class="hero-ctas">
-          <a class="btn btn-hero" href="#buscar">Encuentra tu próxima estancia</a>
-          <a class="btn btn-hero btn-hero-secondary" href="#experiencia">Conoce la experiencia Unwritten</a>
+          <a class="btn btn-hero" href="#buscar" data-i18n="heroCta1">Find your next stay</a>
+          <a class="btn btn-hero btn-hero-secondary" href="#experiencia" data-i18n="heroCta2">Discover the Unwritten experience</a>
         </div>
         <!-- Dots -->
-        <div class="marquee-dots" role="tablist" aria-label="Diapositivas del hero">
-          <button class="marquee-dot active" role="tab" aria-selected="true" aria-label="Diapositiva 1" data-slide="0"></button>
-          <button class="marquee-dot" role="tab" aria-selected="false" aria-label="Diapositiva 2" data-slide="1"></button>
-          <button class="marquee-dot" role="tab" aria-selected="false" aria-label="Diapositiva 3" data-slide="2"></button>
+        <div class="marquee-dots" role="tablist" data-i18n-attr="aria-label:heroDotsLabel" aria-label="Hero slides">
+          <button class="marquee-dot active" role="tab" aria-selected="true" data-i18n-attr="aria-label:heroSlide1" aria-label="Slide 1" data-slide="0"></button>
+          <button class="marquee-dot" role="tab" aria-selected="false" data-i18n-attr="aria-label:heroSlide2" aria-label="Slide 2" data-slide="1"></button>
+          <button class="marquee-dot" role="tab" aria-selected="false" data-i18n-attr="aria-label:heroSlide3" aria-label="Slide 3" data-slide="2"></button>
         </div>
       </div>
     </section>
@@ -57,33 +57,33 @@
     <section class="search-section">
       <div class="container">
         <form class="search-card" id="buscar" action="reservar.html" method="get" aria-labelledby="buscar-titulo">
-          <h2 id="buscar-titulo" class="sr-only">Buscar disponibilidad</h2>
+          <h2 id="buscar-titulo" class="sr-only">Search availability</h2>
           <div class="search-grid">
             <div class="field">
-              <label for="s-dest">Destino o propiedad</label>
+              <label for="s-dest" data-i18n="searchDestLabel">Destination or property</label>
               <select id="s-dest" name="dest" required></select>
             </div>
             <div class="field">
-              <label for="s-in">Llegada</label>
+              <label for="s-in" data-i18n="searchInLabel">Arrival</label>
               <input id="s-in" name="in" type="date" required>
             </div>
             <div class="field">
-              <label for="s-out">Salida</label>
+              <label for="s-out" data-i18n="searchOutLabel">Departure</label>
               <input id="s-out" name="out" type="date" required>
             </div>
             <div class="field">
-              <label for="s-guests">Huéspedes</label>
+              <label for="s-guests" data-i18n="searchGuestsLabel">Guests</label>
               <select id="s-guests" name="guests" required>
-                <option value="1">1 huésped</option>
-                <option value="2" selected>2 huéspedes</option>
-                <option value="3">3 huéspedes</option>
-                <option value="4">4 huéspedes</option>
+                <option value="1" data-i18n="searchGuest1">1 guest</option>
+                <option value="2" selected data-i18n-guests="2">2 guests</option>
+                <option value="3" data-i18n-guests="3">3 guests</option>
+                <option value="4" data-i18n-guests="4">4 guests</option>
               </select>
             </div>
           </div>
           <div class="actions">
-            <p class="hint" style="margin:0;font-size:17px;color:var(--text-soft)">Puedes cambiar estas fechas en el siguiente paso.</p>
-            <button class="btn" type="submit">Ver habitaciones</button>
+            <p class="hint" style="margin:0;font-size:17px;color:var(--text-soft)" data-i18n="searchHint">You can change these dates in the next step.</p>
+            <button class="btn" type="submit" data-i18n="searchSubmit">View rooms</button>
           </div>
         </form>
       </div>
@@ -91,53 +91,53 @@
 
     <section class="pillars" aria-labelledby="pilares-titulo">
       <div class="container">
-        <span class="eyebrow">La experiencia Unwritten</span>
-        <h2 id="pilares-titulo">Seis pilares para viajar con tranquilidad</h2>
+        <span class="eyebrow" data-i18n="pillarsEyebrow">The Unwritten experience</span>
+        <h2 id="pilares-titulo" data-i18n="pillarsH2">Six pillars for peace-of-mind travel</h2>
         <div class="pillar-grid">
-          <article class="pillar"><div class="num">01</div><h3>Accessible Living</h3><p>Espacios pensados para la comodidad, la movilidad y la autonomía.</p></article>
-          <article class="pillar"><div class="num">02</div><h3>Personal Assistance &amp; Concierge</h3><p>Acompañamiento antes, durante y después de tu estancia.</p></article>
-          <article class="pillar"><div class="num">03</div><h3>Dining &amp; Nutrition</h3><p>Opciones gastronómicas que se adaptan a tus preferencias y restricciones.</p></article>
-          <article class="pillar"><div class="num">04</div><h3>Wellness &amp; Wellbeing</h3><p>Instalaciones y actividades para mantener una vida activa y saludable.</p></article>
-          <article class="pillar"><div class="num">05</div><h3>Social Life &amp; Experiences</h3><p>Una comunidad donde viajar también significa conocer personas.</p></article>
-          <article class="pillar"><div class="num">06</div><h3>Lifestyle Amenities</h3><p>Áreas comunes, jardines y espacios de convivencia según cada propiedad.</p></article>
+          <article class="pillar"><div class="num">01</div><h3 data-i18n="p1Title">Accessible Living</h3><p data-i18n="p1Body">Spaces designed for comfort, mobility, and independence.</p></article>
+          <article class="pillar"><div class="num">02</div><h3 data-i18n="p2Title">Personal Assistance &amp; Concierge</h3><p data-i18n="p2Body">Support before, during, and after your stay.</p></article>
+          <article class="pillar"><div class="num">03</div><h3 data-i18n="p3Title">Dining &amp; Nutrition</h3><p data-i18n="p3Body">Culinary options tailored to your preferences and needs.</p></article>
+          <article class="pillar"><div class="num">04</div><h3 data-i18n="p4Title">Wellness &amp; Wellbeing</h3><p data-i18n="p4Body">Facilities and activities to keep you active and healthy.</p></article>
+          <article class="pillar"><div class="num">05</div><h3 data-i18n="p5Title">Social Life &amp; Experiences</h3><p data-i18n="p5Body">A community where traveling also means meeting people.</p></article>
+          <article class="pillar"><div class="num">06</div><h3 data-i18n="p6Title">Lifestyle Amenities</h3><p data-i18n="p6Body">Common areas, gardens, and gathering spaces at each property.</p></article>
         </div>
       </div>
     </section>
 
     <section class="properties" id="propiedades" aria-labelledby="prop-titulo">
       <div class="container">
-        <span class="eyebrow">Propiedades</span>
-        <h2 id="prop-titulo">Dónde quedarte</h2>
-        <p style="font-size:19px;max-width:40em;color:var(--text-soft)">Cada propiedad indica con claridad qué características de accesibilidad tiene. Si algo no está verificado, lo decimos.</p>
+        <span class="eyebrow" data-i18n="propEyebrow">Properties</span>
+        <h2 id="prop-titulo" data-i18n="propH2">Where to stay</h2>
+        <p style="font-size:19px;max-width:40em;color:var(--text-soft)" data-i18n="propSubtitle">Each property clearly lists its accessibility features. If something isn't verified, we say so.</p>
         <div class="property-grid" id="property-list"></div>
       </div>
     </section>
 
     <section class="experience-section" id="experiencia" aria-labelledby="exp-titulo" style="background:#fff">
       <div class="container">
-        <span class="eyebrow">Incluido y opcional</span>
-        <h2 id="exp-titulo">Lo que incluye tu estancia, y lo que eliges añadir</h2>
+        <span class="eyebrow" data-i18n="expEyebrow">Included &amp; optional</span>
+        <h2 id="exp-titulo" data-i18n="expH2">What your stay includes, and what you choose to add</h2>
         <div class="experience-grid">
-          <article class="experience"><h3>Incluido en tu tarifa</h3><p>Hospedaje, accesibilidad de la propiedad, asistencia 24/7 y los alimentos indicados en tu paquete.</p></article>
-          <article class="experience"><h3>Disponible en la propiedad</h3><p>Gimnasio, clases, áreas comunes y espacios de coworking, según la infraestructura de cada sitio.</p></article>
-          <article class="experience"><h3>Servicios opcionales</h3><p>Private chef, traslados privados, excursiones y terapias. Siempre con costo adicional y nunca preseleccionados.</p></article>
+          <article class="experience"><h3 data-i18n="exp1Title">Included in your rate</h3><p data-i18n="exp1Body">Accommodation, property accessibility, 24/7 assistance, and the meals included in your package.</p></article>
+          <article class="experience"><h3 data-i18n="exp2Title">Available on property</h3><p data-i18n="exp2Body">Gym, classes, common areas, and coworking spaces, depending on each property's infrastructure.</p></article>
+          <article class="experience"><h3 data-i18n="exp3Title">Optional services</h3><p data-i18n="exp3Body">Private chef, private transfers, excursions, and therapies. Always at additional cost and never pre-selected.</p></article>
         </div>
       </div>
     </section>
 
     <section class="trust" id="confianza" aria-labelledby="faq-titulo">
       <div class="container">
-        <span class="eyebrow">Preguntas frecuentes</span>
-        <h2 id="faq-titulo">Respuestas claras antes de reservar</h2>
+        <span class="eyebrow" data-i18n="faqEyebrow">Frequently asked questions</span>
+        <h2 id="faq-titulo" data-i18n="faqH2">Clear answers before you book</h2>
         <div class="faq-list">
-          <details><summary>¿Quién puede hospedarse en Unwritten?</summary><p>Adultos de 55 años en adelante que quieran viajar con independencia. No somos una residencia geriátrica ni un servicio de asistencia médica.</p></details>
-          <details><summary>¿Necesito estar jubilado?</summary><p>No. Lo importante es que busques una estancia cómoda, activa y acompañada cuando lo necesites.</p></details>
-          <details><summary>¿Puedo viajar solo?</summary><p>Sí. Muchos huéspedes viajan solos y encuentran en la comunidad una forma sencilla de conocer gente.</p></details>
-          <details><summary>¿Las propiedades son accesibles?</summary><p>Cada propiedad publica sus características de accesibilidad: acceso sin escalones, elevador, baños, botones de emergencia y detección de caídas cuando aplica.</p></details>
-          <details><summary>¿Qué pasa si necesito ayuda durante mi estancia?</summary><p>Hay asistencia 24/7 y protocolos de respuesta ante emergencias. Puedes llamarnos o escribirnos por WhatsApp en cualquier momento.</p></details>
-          <details><summary>¿Están incluidas las comidas y actividades?</summary><p>Depende del paquete que elijas. Lo verás antes de pagar. Las actividades adicionales siempre tienen costo y se muestran aparte.</p></details>
-          <details><summary>¿Puedo pedir arreglos especiales de dieta?</summary><p>Sí. Puedes indicarlo al reservar y lo confirmaremos con la propiedad.</p></details>
-          <details><summary>¿Puedo reservar una estancia larga?</summary><p>Sí. Escríbenos y revisamos condiciones para estancias prolongadas.</p></details>
+          <details><summary data-i18n="faq1Q">Who can stay at Unwritten?</summary><p data-i18n="faq1A">Adults 55 and over who want to travel independently. We are not a nursing facility or medical assistance service.</p></details>
+          <details><summary data-i18n="faq2Q">Do I need to be retired?</summary><p data-i18n="faq2A">No. What matters is that you're looking for a comfortable, active stay with support when you need it.</p></details>
+          <details><summary data-i18n="faq3Q">Can I travel alone?</summary><p data-i18n="faq3A">Yes. Many guests travel solo and find the community an easy way to meet people.</p></details>
+          <details><summary data-i18n="faq4Q">Are the properties accessible?</summary><p data-i18n="faq4A">Each property lists its accessibility features: step-free access, elevator, bathrooms, emergency buttons, and fall detection where applicable.</p></details>
+          <details><summary data-i18n="faq5Q">What happens if I need help during my stay?</summary><p data-i18n="faq5A">24/7 assistance is available with emergency response protocols. You can call or WhatsApp us at any time.</p></details>
+          <details><summary data-i18n="faq6Q">Are meals and activities included?</summary><p data-i18n="faq6A">It depends on the package you choose. You'll see it before paying. Additional activities always have a cost and are shown separately.</p></details>
+          <details><summary data-i18n="faq7Q">Can I request special dietary arrangements?</summary><p data-i18n="faq7A">Yes. You can indicate this when booking and we will confirm with the property.</p></details>
+          <details><summary data-i18n="faq8Q">Can I book a long stay?</summary><p data-i18n="faq8A">Yes. Write to us and we'll review conditions for extended stays.</p></details>
         </div>
       </div>
     </section>
@@ -145,12 +145,12 @@
     <section class="help-band" id="contacto" aria-labelledby="ayuda-titulo">
       <div class="container help-row">
         <div>
-          <h2 id="ayuda-titulo">¿Necesitas ayuda? Estamos aquí para ti.</h2>
-          <p style="font-size:20px;margin:0">Habla con una persona de nuestro equipo.</p>
+          <h2 id="ayuda-titulo" data-i18n="helpH2">Need help? We're here for you.</h2>
+          <p style="font-size:20px;margin:0" data-i18n="helpSub">Speak with a member of our team.</p>
         </div>
         <div class="header-actions" style="flex-wrap:wrap">
-          <a class="btn" id="contact-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn btn-secondary" id="contact-tel" href="tel:+520000000000" style="color:var(--warm-ivory);border-color:var(--warm-ivory)">Llamar</a>
+          <a class="btn" id="contact-wa" href="#" target="_blank" rel="noopener" data-i18n="helpWa">WhatsApp</a>
+          <a class="btn btn-secondary" id="contact-tel" href="tel:+520000000000" style="color:var(--warm-ivory);border-color:var(--warm-ivory)" data-i18n="helpCall">Call</a>
         </div>
       </div>
     </section>
@@ -158,8 +158,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>© Unwritten. Hospitality for the Next Chapter.</span>
-      <span><a href="#" aria-disabled="true">Aviso de privacidad (pendiente)</a> · <a href="#" aria-disabled="true">Términos (pendiente)</a></span>
+      <span data-i18n="footerCopy">© Unwritten. Hospitality for the Next Chapter.</span>
+      <span><a href="#" aria-disabled="true" data-i18n="footerPrivacy">Privacy notice (pending)</a> · <a href="#" aria-disabled="true" data-i18n="footerTerms">Terms (pending)</a></span>
     </div>
   </footer>
 

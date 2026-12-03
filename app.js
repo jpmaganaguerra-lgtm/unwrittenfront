@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var D = window.UNWRITTEN_DATA;
+  var I18N = window.UNWRITTEN_I18N;
   var MXN = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
   var fmt = function (n) { return MXN.format(n); };
   var esc = function (s) {
@@ -13,9 +14,96 @@
     return null;
   };
 
+  /* ── i18n ─────────────────────────────────────────────────────────────── */
+  var LANG_KEY = "unwritten.lang";
+  var lang = localStorage.getItem(LANG_KEY) || "en"; // default: English
+
+  function applyLang(l) {
+    var t = I18N[l];
+    if (!t) return;
+    lang = l;
+    localStorage.setItem(LANG_KEY, l);
+
+    // <html lang>
+    document.documentElement.setAttribute("lang", t.htmlLang);
+
+    // text content: [data-i18n="key"]
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    // attributes: [data-i18n-attr="attr1:key1,attr2:key2"]
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+      var pairs = el.getAttribute("data-i18n-attr").split(",");
+      pairs.forEach(function (pair) {
+        var parts = pair.split(":");
+        var attr = parts[0].trim(), key = parts[1] && parts[1].trim();
+        if (key && t[key] !== undefined) el.setAttribute(attr, t[key]);
+      });
+    });
+
+    // guest options: [data-i18n-guests="n"]
+    document.querySelectorAll("[data-i18n-guests]").forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-i18n-guests"), 10);
+      el.textContent = t.searchGuests.replace("{n}", n);
+    });
+
+    // page title & meta description
+    if (t.pageTitle) document.title = t.pageTitle;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && t.metaDesc) metaDesc.setAttribute("content", t.metaDesc);
+
+    // lang-switch button: show the OTHER language label
+    var btn = document.getElementById("lang-btn");
+    if (btn) {
+      btn.setAttribute("aria-label", t.langSwitchLabel);
+      btn.textContent = t.langSwitchText;
+    }
+  }
+
+  // Apply on load
+  applyLang(lang);
+
+  // Wire up the button
+  var langBtn = document.getElementById("lang-btn");
+  if (langBtn) {
+    langBtn.removeAttribute("disabled");
+    langBtn.addEventListener("click", function () {
+      applyLang(lang === "en" ? "es" : "en");
+      // Re-render property cards in new language
+      renderProperties();
+    });
+  }
+
+  function renderProperties() {
+    var list = document.getElementById("property-list");
+    if (!list) return;
+    var t = I18N[lang];
+    list.innerHTML = D.properties.map(function (p) {
+      var a = p.accessibility;
+      var access = [
+        a.stepFreeAccess ? (lang === "en" ? "Step-free access" : "Acceso sin escalones") : null,
+        a.elevator ? (lang === "en" ? "Elevator" : "Elevador") : null,
+        a.emergencyButtons ? (lang === "en" ? "Emergency button" : "Botón de emergencia") : null,
+        a.fallDetection ? (lang === "en" ? "Fall detection" : "Detección de caídas") : null
+      ].filter(Boolean);
+      return '<article class="property-card">' +
+        '<div class="property-photo" role="img" aria-label="' + esc(t.propPhotoAlt) + ' ' + esc(p.name) + '">' + esc(t.propPhotoPending) + '</div>' +
+        '<div class="property-body">' +
+        '<div><h3>' + esc(p.name) + '</h3><div class="dest">' + esc(p.destination) + '</div></div>' +
+        '<p>' + esc(p.shortDescription) + '</p>' +
+        '<p style="font-size:16px;margin:0;color:var(--text-soft)"><strong>' + esc(t.propAccessLabel) + '</strong></p>' +
+        '<ul class="tag-list">' + access.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' +
+        '<a class="btn" href="reservar.html?dest=' + encodeURIComponent(p.id) + '">' + esc(t.propBookBtn) + ' ' + esc(p.name) + '</a>' +
+        '</div></article>';
+    }).join("");
+  }
+
   /* ---------- Contact links (placeholders from data.js) ---------- */
   var wa = document.getElementById("contact-wa");
-  if (wa) wa.href = "https://wa.me/" + D.contact.whatsappNumber + "?text=" + encodeURIComponent("Hola, necesito ayuda con mi estancia en Unwritten.");
+  var waMsg = lang === "en" ? "Hello, I need help with my Unwritten stay." : "Hola, necesito ayuda con mi estancia en Unwritten.";
+  if (wa) wa.href = "https://wa.me/" + D.contact.whatsappNumber + "?text=" + encodeURIComponent(waMsg);
   var tel = document.getElementById("contact-tel");
   if (tel) tel.href = "tel:" + D.contact.phoneTel;
   var help = document.getElementById("help-link");
@@ -65,28 +153,10 @@
 
   /* ================= HOME ================= */
   if (page === "home") {
-    var list = document.getElementById("property-list");
-    list.innerHTML = D.properties.map(function (p) {
-      var a = p.accessibility;
-      var access = [
-        a.stepFreeAccess ? "Acceso sin escalones" : null,
-        a.elevator ? "Elevador" : null,
-        a.emergencyButtons ? "Botón de emergencia" : null,
-        a.fallDetection ? "Detección de caídas" : null
-      ].filter(Boolean);
-      return '<article class="property-card">' +
-        '<div class="property-photo" role="img" aria-label="Fotografía pendiente de ' + esc(p.name) + '">Fotografía pendiente</div>' +
-        '<div class="property-body">' +
-        '<div><h3>' + esc(p.name) + '</h3><div class="dest">' + esc(p.destination) + '</div></div>' +
-        '<p>' + esc(p.shortDescription) + '</p>' +
-        '<p style="font-size:16px;margin:0;color:var(--text-soft)"><strong>Accesibilidad verificada:</strong></p>' +
-        '<ul class="tag-list">' + access.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' +
-        '<a class="btn" href="reservar.html?dest=' + encodeURIComponent(p.id) + '">Ver habitaciones de ' + esc(p.name) + '</a>' +
-        '</div></article>';
-    }).join("");
+    renderProperties();
 
     var sel = document.getElementById("s-dest");
-    sel.innerHTML = '<option value="">Elige un destino</option>' + D.properties.map(function (p) {
+    sel.innerHTML = '<option value="">' + esc(I18N[lang].searchDestPlaceholder) + '</option>' + D.properties.map(function (p) {
       return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' · ' + esc(p.destination) + '</option>';
     }).join("");
 
