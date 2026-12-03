@@ -1,4 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap");
+/* Adam font — upload adam.woff2 to /assets/ to activate */
+@font-face {
+  font-family: "Adam";
+  src: url("assets/adam.woff2") format("woff2"),
+       url("assets/adam.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --deep-azzurro: #263b55;
@@ -11,8 +19,9 @@
   --text-soft: #3d4f66;
   --focus: #1f4d75;
   --error: #9b2c2c;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Single font family — swap "Adam" for the fallback once file is uploaded */
+  --sans: "Adam", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--sans);
   --radius: 10px;
 }
 
@@ -32,10 +41,10 @@ body {
 }
 img, svg { max-width: 100%; display: block; }
 a { color: var(--deep-azzurro); text-underline-offset: 3px; }
-h1, h2, h3 { text-wrap: balance; margin: 0 0 0.5em; line-height: 1.12; font-weight: 400; }
-h1 { font-family: var(--serif); font-size: clamp(44px, 6vw, 64px); }
-h2 { font-family: var(--serif); font-size: clamp(34px, 4.2vw, 44px); }
-h3 { font-family: var(--sans); font-size: 24px; font-weight: 600; line-height: 1.3; }
+h1, h2, h3 { text-wrap: balance; margin: 0 0 0.5em; line-height: 1.18; font-weight: 400; font-family: var(--sans); }
+h1 { font-size: clamp(44px, 6vw, 64px); }
+h2 { font-size: clamp(34px, 4.2vw, 44px); }
+h3 { font-size: 24px; font-weight: 600; line-height: 1.3; }
 p { text-wrap: pretty; margin: 0 0 1em; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
@@ -58,16 +67,20 @@ section { padding: 88px 0; }
   position: sticky; top: 0; z-index: 50; background: var(--warm-ivory);
   border-bottom: 1px solid var(--silver-mist);
 }
-.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
-.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--deep-azzurro); }
-.brand-mark { display: flex; gap: 5px; }
-.brand-mark span { width: 9px; height: 9px; border-radius: 50%; background: var(--deep-azzurro); }
-.brand-name { font-family: var(--serif); font-size: 30px; letter-spacing: 0.08em; line-height: 1; }
-.brand-name small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: 0.32em; margin-top: 4px; font-weight: 600; }
-.nav { display: flex; gap: 28px; align-items: center; }
-.nav a { text-decoration: none; font-size: 18px; font-weight: 500; padding: 10px 0; }
+.site-header .container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  min-height: 84px;
+}
+.brand { display: flex; align-items: center; text-decoration: none; color: var(--deep-azzurro); justify-self: start; }
+.brand-mark { display: flex; gap: 6px; }
+.brand-mark span { width: 11px; height: 11px; border-radius: 50%; background: var(--deep-azzurro); }
+.nav { display: flex; gap: 28px; align-items: center; justify-self: center; }
+.nav a { text-decoration: none; font-size: 17px; font-weight: 500; padding: 10px 0; }
 .nav a:hover { text-decoration: underline; }
-.header-actions { display: flex; gap: 12px; align-items: center; }
+.header-actions { display: flex; gap: 12px; align-items: center; justify-self: end; }
 .lang-switch { font-size: 17px; font-weight: 600; padding: 10px 12px; min-height: 48px; background: none; border: 1px solid var(--silver-mist); border-radius: var(--radius); color: var(--deep-azzurro); cursor: pointer; }
 
 /* Buttons */
@@ -97,6 +110,7 @@ body[data-page="home"] .site-header .brand,
 body[data-page="home"] .site-header .nav a,
 body[data-page="home"] .site-header .lang-switch { color: #fff; }
 body[data-page="home"] .site-header .brand-mark span { background: #fff; }
+body[data-page="home"] .site-header .nav a.nav-active { color: var(--sky-celeste); }
 body[data-page="home"] .site-header .lang-switch { border-color: #fff; }
 body[data-page="home"] .site-header .btn-small { background: #fff; color: var(--deep-azzurro); border-color: #fff; }
 body[data-page="home"] .site-header .btn-small:hover { background: var(--pale-azure); border-color: var(--pale-azure); }
@@ -135,36 +149,25 @@ body[data-page="home"] .site-header .btn-small:hover { background: var(--pale-az
 }
 .hero h1 {
   color: #fff;
-  font-size: clamp(28px, 4.2vw, 62px);
-  line-height: 1.1;
-  max-width: 18em;
-  margin-top: 32px;
+  font-size: clamp(22px, 3.2vw, 50px);
+  line-height: 1.35;
+  max-width: 24em;
+  margin-top: 36px;
   margin-bottom: 0;
   text-align: center;
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
 .hero :focus-visible { outline-color: #fff; }
 .nav a.nav-active { color: var(--sky-celeste); border-bottom: 2px solid var(--sky-celeste); padding-bottom: 2px; }
 
-/* Hero logo wordmark */
+/* Hero logo PNG */
 .hero-logo {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  width: 35vw; max-width: 580px; min-width: 220px;
-}
-.hero-logo-wordmark {
-  font-family: var(--sans); font-weight: 700;
-  font-size: clamp(28px, 5vw, 72px);
-  letter-spacing: 0.08em;
-  line-height: 1;
-  white-space: nowrap;
-}
-.logo-un { color: #fff; }
-.logo-written { color: var(--sky-celeste); }
-.hero-logo-sub {
-  font-family: var(--sans); font-weight: 400;
-  font-size: clamp(10px, 1.4vw, 18px);
-  letter-spacing: 0.28em;
-  text-transform: lowercase;
-  color: var(--sky-celeste);
+  width: 35vw;
+  max-width: 520px;
+  min-width: 200px;
+  height: auto;
+  display: block;
 }
 
 /* Dots */

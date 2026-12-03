@@ -19,7 +19,7 @@ window.UNWRITTEN_I18N = {
     langSwitchText: "ES",
     bookBtn: "Book your stay",
     /* hero */
-    heroH1: "The next Great Adventure​of your Life is still unwritten",
+    heroH1: "The next Great Adventure of your Life is still unwritten",
     heroCta1: "Find your next stay",
     heroCta2: "Discover the Unwritten experience",
     heroSlide1: "Slide 1",
@@ -109,7 +109,7 @@ window.UNWRITTEN_I18N = {
     langSwitchLabel: "Switch language to English",
     langSwitchText: "EN",
     bookBtn: "Reserva tu estancia",
-    heroH1: "The next Great Adventure​of your Life is still unwritten",
+    heroH1: "The next Great Adventure of your Life is still unwritten",
     heroCta1: "Encuentra tu próxima estancia",
     heroCta2: "Conoce la experiencia Unwritten",
     heroSlide1: "Diapositiva 1",
