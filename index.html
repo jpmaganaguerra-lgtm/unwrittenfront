@@ -32,19 +32,17 @@
 
   <main id="contenido">
     <section class="hero" aria-labelledby="hero-titulo">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Hospitality for the Next Chapter</span>
-          <h1 id="hero-titulo">Un nuevo capítulo. Una nueva forma de viajar.</h1>
-          <p class="lead">Hospitalidad pensada para adultos de 55 años en adelante: espacios accesibles, atención cuando la necesitas y libertad para descubrir a tu propio ritmo.</p>
-          <div class="hero-ctas">
-            <a class="btn" href="#buscar">Encuentra tu próxima estancia</a>
-            <a class="btn btn-secondary" href="#experiencia">Conoce la experiencia Unwritten</a>
-          </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 id="hero-titulo">The next Great Adventure of your Life is still unwritten</h1>
+        <div class="hero-ctas">
+          <a class="btn btn-hero" href="#buscar">Encuentra tu próxima estancia</a>
+          <a class="btn btn-hero btn-hero-secondary" href="#experiencia">Conoce la experiencia Unwritten</a>
         </div>
-        <div class="hero-photo" role="img" aria-label="Espacio para fotografía principal pendiente"></div>
       </div>
+    </section>
 
+    <section class="search-section">
       <div class="container">
         <form class="search-card" id="buscar" action="reservar.html" method="get" aria-labelledby="buscar-titulo">
           <h2 id="buscar-titulo" class="sr-only">Buscar disponibilidad</h2>

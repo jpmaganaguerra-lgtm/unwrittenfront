@@ -23,6 +23,14 @@
 
   var page = document.body.getAttribute("data-page");
 
+  /* Header del home: transparente sobre el hero, sólido al hacer scroll */
+  if (page === "home") {
+    var hdr = document.querySelector(".site-header");
+    var onScroll = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 40); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ================= HOME ================= */
   if (page === "home") {
     var list = document.getElementById("property-list");
