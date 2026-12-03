@@ -1,9 +1,21 @@
-/* Adam font — upload adam.woff2 to /assets/ to activate */
 @font-face {
   font-family: "Adam";
-  src: url("assets/adam.woff2") format("woff2"),
-       url("assets/adam.woff") format("woff");
-  font-weight: 100 900;
+  src: url("assets/adam-light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adam";
+  src: url("assets/adam-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Adam";
+  src: url("assets/adam-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -19,8 +31,7 @@
   --text-soft: #3d4f66;
   --focus: #1f4d75;
   --error: #9b2c2c;
-  /* Single font family — swap "Adam" for the fallback once file is uploaded */
-  --sans: "Adam", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Adam", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: var(--sans);
   --radius: 10px;
 }
