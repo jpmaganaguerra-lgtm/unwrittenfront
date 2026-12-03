@@ -29,6 +29,38 @@
     var onScroll = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 40); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    /* Marquesina / carrusel hero */
+    var slides = document.querySelectorAll(".marquee-slide");
+    var dots   = document.querySelectorAll(".marquee-dot");
+    var current = 0;
+    var INTERVAL = 5000; // ms entre transiciones
+    var timer;
+
+    function goTo(idx) {
+      slides[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      dots[current].setAttribute("aria-selected", "false");
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add("active");
+      dots[current].classList.add("active");
+      dots[current].setAttribute("aria-selected", "true");
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(function () { goTo(current + 1); }, INTERVAL);
+    }
+
+    if (slides.length > 1) {
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          goTo(parseInt(dot.getAttribute("data-slide"), 10));
+          startTimer();
+        });
+      });
+      startTimer();
+    }
   }
 
   /* ================= HOME ================= */

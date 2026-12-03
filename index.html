@@ -31,13 +31,25 @@
   </header>
 
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-titulo">
+    <section class="hero" aria-labelledby="hero-titulo" id="hero-marquesina">
+      <!-- Slides -->
+      <div class="marquee-slides" aria-hidden="true">
+        <div class="marquee-slide active" style="background-image:url('assets/hero.webp')"></div>
+        <div class="marquee-slide" style="background-image:url('assets/hero2.jpg')"></div>
+        <div class="marquee-slide" style="background-image:url('assets/hero3.jpg')"></div>
+      </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
-        <h1 id="hero-titulo">The next Great Adventure of your Life is still unwritten</h1>
+        <h1 id="hero-titulo">The next Great Adventure<br>of your Life is still unwritten</h1>
         <div class="hero-ctas">
           <a class="btn btn-hero" href="#buscar">Encuentra tu próxima estancia</a>
           <a class="btn btn-hero btn-hero-secondary" href="#experiencia">Conoce la experiencia Unwritten</a>
+        </div>
+        <!-- Dots -->
+        <div class="marquee-dots" role="tablist" aria-label="Diapositivas del hero">
+          <button class="marquee-dot active" role="tab" aria-selected="true" aria-label="Diapositiva 1" data-slide="0"></button>
+          <button class="marquee-dot" role="tab" aria-selected="false" aria-label="Diapositiva 2" data-slide="1"></button>
+          <button class="marquee-dot" role="tab" aria-selected="false" aria-label="Diapositiva 3" data-slide="2"></button>
         </div>
       </div>
     </section>
